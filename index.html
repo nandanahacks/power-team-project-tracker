@@ -50,22 +50,21 @@
   <div class="container">
     <h2>Project</h2>
 
+    <p class="lead edit-hint">Click any text below to edit it directly. Changes save automatically in this browser.</p>
+
     <div class="card">
       <h3>Project Title</h3>
-      <!-- Paste Project Title Here -->
-      <p>Single-Source 5-Level Asymmetrical Cascaded H-Bridge Inverter Using a Two-Output Flyback Converter and STM32F103C8T6 Control.</p>
+      <p id="projectTitle" class="editable" contenteditable="true" data-placeholder="Click to add a project title...">Single-Source 5-Level Asymmetrical Cascaded H-Bridge Inverter Using a Two-Output Flyback Converter and STM32F103C8T6 Control.</p>
     </div>
 
     <div class="card">
       <h3>Abstract</h3>
-      <!-- Paste Project Proposal / Abstract Here -->
-      <p class="placeholder">Paste your project abstract here.</p>
+      <p id="projectAbstract" class="editable placeholder" contenteditable="true" data-placeholder="Click to add your project abstract...">Paste your project abstract here.</p>
     </div>
 
     <div class="card">
       <h3>Objectives</h3>
-      <!-- Paste Objectives Here as a bulleted list -->
-      <ul class="placeholder-list">
+      <ul id="projectObjectives" class="editable placeholder-list" contenteditable="true" data-placeholder="Click to add objectives...">
         <li>Paste objective 1</li>
         <li>Paste objective 2</li>
         <li>Paste objective 3</li>
@@ -224,11 +223,11 @@
       <form id="addTaskForm" class="inline-form">
         <input type="text" id="newTaskName" placeholder="Task description" required>
         <select id="newTaskOwner">
-          <option>Person A</option>
-          <option>Person B</option>
-          <option>Person C</option>
-          <option>Person D</option>
-          <option>Person E</option>
+          <option>Nair</option>
+          <option>Rajesh</option>
+          <option>Rahul</option>
+          <option>Sooraj</option>
+          <option>Vivek</option>
         </select>
         <input type="text" id="newTaskWeek" placeholder="e.g. Week 3" required>
         <button type="submit" class="btn">Add Task</button>
@@ -246,7 +245,13 @@
     <div class="card">
       <form id="logForm">
         <label for="logAuthor">Your name</label>
-        <input type="text" id="logAuthor" placeholder="Person A" required>
+        <select id="logAuthor">
+          <option>Nair</option>
+          <option>Rajesh</option>
+          <option>Rahul</option>
+          <option>Sooraj</option>
+          <option>Vivek</option>
+        </select>
 
         <label for="logWeek">Week number</label>
         <input type="text" id="logWeek" placeholder="Week 3" required>
@@ -302,11 +307,11 @@
       <form id="noteForm">
         <label for="noteName">Name</label>
         <select id="noteName">
-          <option>Person A</option>
-          <option>Person B</option>
-          <option>Person C</option>
-          <option>Person D</option>
-          <option>Person E</option>
+          <option>Nair</option>
+          <option>Rajesh</option>
+          <option>Rahul</option>
+          <option>Sooraj</option>
+          <option>Vivek</option>
         </select>
 
         <label for="noteType">Type</label>
