@@ -122,6 +122,34 @@ a:hover { color: var(--accent-dark); }
   font-style: italic;
 }
 
+.edit-hint {
+  font-size: 0.85rem;
+  margin-top: -8px;
+}
+
+.editable {
+  outline: none;
+  border-radius: 6px;
+  padding: 4px 6px;
+  margin: -4px -6px;
+  transition: background 0.15s ease;
+}
+
+.editable:hover {
+  background: #f3f4f6;
+}
+
+.editable:focus {
+  background: #eff6ff;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.editable.is-empty::before {
+  content: attr(data-placeholder);
+  color: #9ca3af;
+  font-style: italic;
+}
+
 /* ===== Study plan / phase timeline ===== */
 .phase-timeline {
   display: flex;
