@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Power Team – Final Year Project Tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ HEADER / NAV ============ -->
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="logo">Power Team <span>– Final Year Project</span></div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+    <nav class="site-nav" id="siteNav">
+      <a href="#home">Home</a>
+      <a href="#project">Project</a>
+      <a href="#study-plan">Study Plan</a>
+      <a href="#weekly-tasks">Weekly Tasks</a>
+      <a href="#updates">Updates &amp; Log</a>
+      <a href="#resources">Resources</a>
+      <a href="#team-input">Team Input</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HOME ============ -->
+<section id="home" class="section">
+  <div class="container">
+    <h1>Power Team Project Tracker</h1>
+    <p class="lead">
+      This is the internal tracking and study site for our 5-person team working on our final year
+      power electronics project. Use it to follow the study plan, check weekly tasks, log progress,
+      find shared resources, and drop notes for the rest of the team.
+    </p>
+
+    <div class="card status-card">
+      <h3>Current Status</h3>
+      <p><strong>Phase:</strong> <span id="currentPhase">Simulation Phase – due September 2026</span></p>
+      <p><strong>Upcoming milestone:</strong> <span id="currentMilestone">Two-output flyback + 5-level asymmetrical CHB models ready for integration testing.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECT ============ -->
+<section id="project" class="section alt">
+  <div class="container">
+    <h2>Project</h2>
+
+    <div class="card">
+      <h3>Project Title</h3>
+      <!-- Paste Project Title Here -->
+      <p>Single-Source 5-Level Asymmetrical Cascaded H-Bridge Inverter Using a Two-Output Flyback Converter and STM32F103C8T6 Control.</p>
+    </div>
+
+    <div class="card">
+      <h3>Abstract</h3>
+      <!-- Paste Project Proposal / Abstract Here -->
+      <p class="placeholder">Paste your project abstract here.</p>
+    </div>
+
+    <div class="card">
+      <h3>Objectives</h3>
+      <!-- Paste Objectives Here as a bulleted list -->
+      <ul class="placeholder-list">
+        <li>Paste objective 1</li>
+        <li>Paste objective 2</li>
+        <li>Paste objective 3</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STUDY PLAN ============ -->
+<section id="study-plan" class="section">
+  <div class="container">
+    <h2>Study Plan</h2>
+    <p class="lead">Six-to-seven week plan running from now until end of September, split into four phases.</p>
+
+    <!-- Tools & Setup -->
+    <div class="card">
+      <h3>0. Tools &amp; Setup</h3>
+      <ul>
+        <li>MATLAB with Simulink and Simscape Electrical (Specialized Power Systems). Use university lab / institute license, or MATLAB Online if unavailable.</li>
+        <li>Everyone installs MATLAB (or confirms lab access), opens a new Simulink model, and checks that <em>Simscape &gt; Electrical &gt; Specialized Power Systems</em> is available and that the <code>powergui</code> block works.</li>
+      </ul>
+    </div>
+
+    <!-- Phase overview -->
+    <div class="phase-timeline">
+
+      <div class="phase-card">
+        <div class="phase-label">Phase A · Weeks 1–2</div>
+        <h3>Basics for All (5 Members)</h3>
+
+        <div class="week-block">
+          <h4>Week 1 — Basic Power Electronics</h4>
+          <p><strong>Topics:</strong> Ohm's law, power, energy, efficiency; AC vs DC, RMS, frequency; basic components (resistor, capacitor, inductor, diode, MOSFET, IGBT); switching basics (ON/OFF, PWM concept).</p>
+          <p><strong>Study from:</strong> YouTube ("basic power electronics tutorial", "power electronics fundamentals"; channels: Power Electronics Tutorials, The Engineering Mindset); Rashid's <em>Power Electronics: Circuits, Devices, and Applications</em> (first 3–4 chapters); NPTEL/Swayam Power Electronics course.</p>
+          <p><strong>Tasks:</strong> Solve 10–15 numerical problems (power, RMS, efficiency); write one-page summaries on diode behaviour, MOSFET as a switch, and RMS voltage.</p>
+          <p><strong>Deliverable:</strong> One-page summary per topic + 10–15 solved problems.</p>
+        </div>
+
+        <div class="week-block">
+          <h4>Week 2 — DC-DC Converters Overview</h4>
+          <p><strong>Topics:</strong> Buck, boost, buck-boost topologies; duty cycle (D); key equations — Buck: V<sub>out</sub> = D·V<sub>in</sub>; Boost: V<sub>out</sub> = V<sub>in</sub> / (1−D); Buck-boost: V<sub>out</sub> = −D/(1−D)·V<sub>in</sub>.</p>
+          <p><strong>Study from:</strong> YouTube ("buck converter MATLAB Simulink", "boost converter MATLAB Simulink"); Rashid (DC-DC chapters); Mohan's <em>Power Electronics: Converters, Applications, and Design</em>; MathWorks Simscape Electrical docs on Power Electronic Converters.</p>
+          <p><strong>Simulink tasks:</strong> Build a buck converter (DC source, MOSFET, diode, LC filter, resistor load, Pulse Generator gate signal at D = 0.4 / 0.6, measure output with Voltage Measurement + Scope); build a boost converter the same way; compare equations vs simulation.</p>
+          <p><strong>Deliverable:</strong> Buck and boost Simulink models + short "equation vs simulation result" notes.</p>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-label">Phase B · Weeks 3–4</div>
+        <h3>Single-Output Flyback in Simulink (Converter Team)</h3>
+
+        <div class="week-block">
+          <h4>Week 3 — Flyback Converter Theory + Basic Model</h4>
+          <p><strong>Topics:</strong> Flyback operation (switch ON stores energy in the transformer/coupled inductor; switch OFF transfers it to the secondary); relation between V<sub>in</sub>, V<sub>out</sub>, turns ratio, and duty cycle; why flyback is used for isolated outputs.</p>
+          <p><strong>Study from:</strong> MathWorks Flyback Converter example (<a href="https://www.mathworks.com/help/sps/ug/flyback-converter.html" target="_blank" rel="noopener">mathworks.com/help/sps/ug/flyback-converter.html</a>); YouTube ("Step-by-Step Design and Simulation of DC-DC Flyback Converter in MATLAB Simulink", "Design and Simulation of FLYBACK Converter using MATLAB"); MATLAB File Exchange flyback models.</p>
+          <p><strong>Tasks:</strong> Build a single-output flyback in Simulink using DC Voltage Source, MOSFET, Diode, Linear Transformer (or Coupled Inductor), Capacitor, Resistive Load, Pulse Generator, Voltage Measurement + Scope, and <code>powergui</code>. Set nominal power (e.g., 50 W), switching frequency (50–250 kHz), primary/secondary voltages (e.g., 24 V → 48 V). Simulate at fixed duty cycle (e.g., 0.4) and load (e.g., 50 Ω); observe output voltage and ripple.</p>
+          <p><strong>Deliverable:</strong> Single-output flyback model, scope plot of output voltage, note on how flyback stores/transfers energy.</p>
+        </div>
+
+        <div class="week-block">
+          <h4>Week 4 — Multi-Output Flyback Basics</h4>
+          <p><strong>Topics:</strong> Single-input, multi-output flyback with two secondary windings; cross-regulation (only one output tightly regulated, others vary with load); why this matters for our V<sub>dc</sub> and k·V<sub>dc</sub> requirement.</p>
+          <p><strong>Study from:</strong> MATLAB File Exchange multi-output flyback models; papers on universal flyback converter simulation; Power Integrations' "Designing Multiple Output Flyback Power Supplies"; YouTube ("multi output flyback Simulink", "dual output flyback converter Simulink").</p>
+          <p><strong>Tasks:</strong> Extend the single-output model to two outputs — add a second secondary winding, diode, capacitor, and load. Set primary voltage 24 V, secondary 1 at 24 V (V<sub>dc</sub>), secondary 2 at 48 V or 72 V (k·V<sub>dc</sub>). Simulate nominal load on both outputs and a load change on one output only; measure V1 and V2.</p>
+          <p><strong>Deliverable:</strong> Two-output flyback model, V1/V2 vs time plots, load-change behavior, note on cross-regulation and why it's a problem for our inverter.</p>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-label">Phase C · Weeks 5–6</div>
+        <h3>Multi-Output Deepening + 3-Level CHB Intro</h3>
+
+        <div class="week-block">
+          <h4>Week 5 — Multi-Output Flyback Deepening (Converter Team)</h4>
+          <p><strong>Topics:</strong> Transformer design basics (turns ratio, primary/secondary currents, conceptual core selection); component selection (MOSFET voltage/current rating, diode rating, capacitor voltage rating).</p>
+          <p><strong>Tasks:</strong> Choose input voltage (e.g., 24 V) and output voltages (24 V &amp; 48 V, or 24 V &amp; 72 V); calculate approximate turns ratio from transformer block parameters and primary/secondary currents for a given load (e.g., 50 W total); list candidate MOSFETs, diodes, and capacitors with ratings.</p>
+          <p><strong>Deliverable:</strong> Design note with input/output specs, approximate transformer parameters, and a component selection table.</p>
+        </div>
+
+        <div class="week-block">
+          <h4>Week 6 — 3-Level Cascaded H-Bridge Inverter Intro (All, Converter Team Focus)</h4>
+          <p><strong>Topics:</strong> What a cascaded H-bridge (CHB) is; 3-level vs 5-level (number of H-bridges, output levels +V/0/−V); basic switching logic; why two DC links are needed for the asymmetrical 5-level design.</p>
+          <p><strong>Study from:</strong> YouTube ("3 level cascaded H bridge inverter Simulink", "Cascaded H bridge multilevel inverter tutorial"); MATLAB File Exchange "Cascaded H-bridge Five Level Inverter" (as a reference before modifying to 5-level); Rashid's multilevel inverter chapter.</p>
+          <p><strong>Tasks:</strong> Team lead provides a simple 3-level CHB model (2 H-bridges, equal DC sources e.g. 24 V each, PWM via Pulse Generator or Phase Disposition PWM). Each converter team member runs the model, captures the output waveform, and explains how each H-bridge contributes to output levels.</p>
+          <p><strong>Deliverable:</strong> Shared 3-level CHB model; write-ups on output levels for symmetrical 3-level CHB (V<sub>dc</sub> = 24 V) and how each H-bridge contributes.</p>
+        </div>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-label">Phase D · Weeks 7–12</div>
+        <h3>Full Integrated Simulation</h3>
+        <p class="phase-intro"><strong>Goal:</strong> by September, submit a two-output flyback model, a 5-level asymmetrical CHB model, an integrated flyback + inverter model, and a full report with plots and explanations.</p>
+
+        <div class="week-block">
+          <h4>Weeks 7–8 — Lead: Flyback Finalization + 3-Level CHB</h4>
+          <p>Build the final two-output flyback model matching the design targets (shows V<sub>dc</sub> and k·V<sub>dc</sub> under nominal load); build a 3-level CHB model for comparison.</p>
+        </div>
+
+        <div class="week-block">
+          <h4>Weeks 9–10 — Lead: 5-Level Asymmetrical CHB + Integration</h4>
+          <p>Build the 5-level asymmetrical CHB model (H1 fed by V<sub>dc</sub>, H2 fed by k·V<sub>dc</sub>); implement 5-level switching logic (level-shifted or phase-shifted); integrate the flyback and inverter into one model.</p>
+        </div>
+
+        <div class="week-block">
+          <h4>Weeks 11–12 — Lead: Simulation, THD, Report</h4>
+          <p>Run simulations at nominal load and with slight load variation; capture DC-link voltages, output waveform, and THD (via FFT/THD analysis); write the simulation report covering system description, design parameters, results with plots, and observations/limitations.</p>
+        </div>
+
+        <div class="week-block">
+          <h4>Converter Team — Ongoing Support</h4>
+          <p>Validate that the lead's flyback model matches the team's simpler model; run extra simulations at different loads and duty cycles; document observations on cross-regulation and DC-link stability.</p>
+          <p><strong>Final deliverable (by September):</strong> Simulink models (flyback + inverter + integrated) and a simulation report with DC-link voltages, output waveform, THD plots, and comparison with the 3-level design.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Practical study method -->
+    <div class="card">
+      <h3>How We Study (Practical Method)</h3>
+      <ul>
+        <li><strong>Time:</strong> Aim for 2–3 hours/day. Use time-blocking — 30–45 min study blocks, 5–10 min breaks, longer break after 4 blocks.</li>
+        <li><strong>Method:</strong> Read → Write → Simulate. Read a chapter/video, write a one-page summary, then simulate or solve a problem.</li>
+        <li><strong>Shared document:</strong> Track what was studied, problems solved, and next tasks.</li>
+        <li><strong>Weekly meeting (1 hour):</strong> Each person shares what they studied, what they built/simulated, and what's next.</li>
+        <li><strong>Pair work:</strong> Two members simulate together while one takes notes; rotate roles.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WEEKLY TASKS ============ -->
+<section id="weekly-tasks" class="section alt">
+  <div class="container">
+    <h2>Weekly Tasks</h2>
+    <p class="lead">Click a status pill to cycle: Not started → In progress → Done. Changes are saved in your browser.</p>
+
+    <div class="table-wrap">
+      <table id="taskTable">
+        <thead>
+          <tr>
+            <th>Task</th>
+            <th>Owner</th>
+            <th>Week / Deadline</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="taskTableBody">
+          <!-- Rendered by script.js -->
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card add-task-card">
+      <h3>Add a Task</h3>
+      <form id="addTaskForm" class="inline-form">
+        <input type="text" id="newTaskName" placeholder="Task description" required>
+        <select id="newTaskOwner">
+          <option>Person A</option>
+          <option>Person B</option>
+          <option>Person C</option>
+          <option>Person D</option>
+          <option>Person E</option>
+        </select>
+        <input type="text" id="newTaskWeek" placeholder="e.g. Week 3" required>
+        <button type="submit" class="btn">Add Task</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ UPDATES & LOG ============ -->
+<section id="updates" class="section">
+  <div class="container">
+    <h2>Updates &amp; Log</h2>
+    <p class="lead">Record weekly progress: what was completed, issues hit, and next steps.</p>
+
+    <div class="card">
+      <form id="logForm">
+        <label for="logAuthor">Your name</label>
+        <input type="text" id="logAuthor" placeholder="Person A" required>
+
+        <label for="logWeek">Week number</label>
+        <input type="text" id="logWeek" placeholder="Week 3" required>
+
+        <label for="logText">Completed / Issues / Next steps</label>
+        <textarea id="logText" rows="4" placeholder="What was completed this week, any issues, and next steps..." required></textarea>
+
+        <button type="submit" class="btn">Add Log Entry</button>
+      </form>
+    </div>
+
+    <div id="logList" class="entry-list"></div>
+  </div>
+</section>
+
+<!-- ============ RESOURCES ============ -->
+<section id="resources" class="section alt">
+  <div class="container">
+    <h2>Resources</h2>
+
+    <div class="resource-list">
+      <div class="resource-item">
+        <h3><a href="https://www.mathworks.com/help/sps/ug/flyback-converter.html" target="_blank" rel="noopener">MathWorks Flyback Converter Example</a></h3>
+        <p>Official Simscape Electrical example showing a flyback converter model, ideal reference for our single-output and multi-output flyback work.</p>
+      </div>
+      <div class="resource-item">
+        <h3><a href="https://www.youtube.com/results?search_query=flyback+converter+design+Simulink" target="_blank" rel="noopener">YouTube: Flyback Converter Design in Simulink</a></h3>
+        <p>Search results for step-by-step flyback converter design and simulation tutorials in MATLAB/Simulink.</p>
+      </div>
+      <div class="resource-item">
+        <h3><a href="https://www.mathworks.com/matlabcentral/fileexchange/" target="_blank" rel="noopener">Multi-Output Flyback Design Notes (File Exchange)</a></h3>
+        <p>Search MATLAB File Exchange for multi-output / dual-output flyback transformer models and cross-regulation notes.</p>
+      </div>
+      <div class="resource-item">
+        <h3><a href="https://www.youtube.com/results?search_query=cascaded+H+bridge+multilevel+inverter+Simulink" target="_blank" rel="noopener">Cascaded H-Bridge Multilevel Inverter in Simulink</a></h3>
+        <p>Tutorials and reference models for 3-level and 5-level cascaded H-bridge inverters, used for our CHB stage.</p>
+      </div>
+      <div class="resource-item">
+        <h3><a href="https://www.st.com/en/microcontrollers-microprocessors/stm32f103c8.html" target="_blank" rel="noopener">STM32F103 Complementary PWM &amp; Dead-Time Tutorials</a></h3>
+        <p>ST documentation and community tutorials on generating complementary PWM with dead-time insertion on the STM32F103C8T6 for H-bridge control.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEAM INPUT ============ -->
+<section id="team-input" class="section">
+  <div class="container">
+    <h2>Team Input</h2>
+    <p class="lead">Drop an idea, a problem you've hit, a suggestion, or a study resource for the rest of the team.</p>
+
+    <div class="card">
+      <form id="noteForm">
+        <label for="noteName">Name</label>
+        <select id="noteName">
+          <option>Person A</option>
+          <option>Person B</option>
+          <option>Person C</option>
+          <option>Person D</option>
+          <option>Person E</option>
+        </select>
+
+        <label for="noteType">Type</label>
+        <select id="noteType">
+          <option>Idea</option>
+          <option>Problem</option>
+          <option>Suggestion</option>
+          <option>Study Resource</option>
+        </select>
+
+        <label for="noteMessage">Message</label>
+        <textarea id="noteMessage" rows="3" placeholder="Write your note here..." required></textarea>
+
+        <button type="submit" class="btn">Save Note</button>
+      </form>
+    </div>
+
+    <div id="noteList" class="entry-list"></div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <p>Power Team – Final Year Project · Hosted on GitHub &amp; Vercel</p>
+    <!-- Optional: replace # with your repo URL -->
+    <p><a href="#" id="repoLink">View on GitHub</a></p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
