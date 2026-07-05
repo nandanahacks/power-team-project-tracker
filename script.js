@@ -1,271 +1,375 @@
-// ============================================================
-// Power Team Project Tracker — script.js
-// Everything is stored in the browser's localStorage.
-// No backend / server involved.
-// ============================================================
+/* ===== Design tokens ===== */
+:root {
+  --bg: #f9fafb;
+  --bg-alt: #f1f5f9;
+  --text: #111827;
+  --muted: #4b5563;
+  --accent: #2563eb;
+  --accent-dark: #1d4ed8;
+  --border: #e5e7eb;
+  --card-bg: #ffffff;
+  --radius: 8px;
+  --max-width: 960px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
 
-/* ---------- Mobile nav toggle ---------- */
-const navToggle = document.getElementById('navToggle');
-const siteNav = document.getElementById('siteNav');
+* { box-sizing: border-box; }
 
-navToggle.addEventListener('click', () => {
-  siteNav.classList.toggle('open');
-});
+html { scroll-behavior: smooth; }
 
-// Close mobile nav after clicking a link
-siteNav.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => siteNav.classList.remove('open'));
-});
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
 
-/* ============================================================
-   1. WEEKLY TASKS
-   ============================================================ */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
 
-const TASKS_KEY = 'powerTeam_tasks';
-const STATUS_ORDER = ['Not started', 'In progress', 'Done'];
+h1, h2, h3, h4 {
+  line-height: 1.25;
+  margin-top: 0;
+}
 
-const defaultTasks = [
-  { id: 't1', name: 'Study basic power electronics', owner: 'Person A', week: 'Week 1', status: 'Not started' },
-  { id: 't2', name: 'Simulate buck & boost in MATLAB/Simulink', owner: 'Person B', week: 'Week 2', status: 'Not started' },
-  { id: 't3', name: 'Build single-output flyback model', owner: 'Person C', week: 'Week 3', status: 'Not started' },
-  { id: 't4', name: 'Extend flyback to two outputs', owner: 'Person D', week: 'Week 4', status: 'Not started' },
-  { id: 't5', name: 'Build 5-level CHB inverter model', owner: 'Person E', week: 'Week 6', status: 'Not started' },
-  { id: 't6', name: 'Integrate flyback + inverter', owner: 'Person A', week: 'Week 10', status: 'Not started' }
-];
+h1 { font-size: 2rem; }
+h2 { font-size: 1.6rem; margin-bottom: 1rem; }
+h3 { font-size: 1.2rem; }
+h4 { font-size: 1.05rem; color: var(--accent-dark); }
 
-function loadTasks() {
-  const stored = localStorage.getItem(TASKS_KEY);
-  if (!stored) {
-    saveTasks(defaultTasks);
-    return defaultTasks;
+a { color: var(--accent); }
+a:hover { color: var(--accent-dark); }
+
+.lead {
+  color: var(--muted);
+  max-width: 640px;
+}
+
+/* ===== Header / Nav ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  background: rgba(249, 250, 251, 0.95);
+  backdrop-filter: blur(4px);
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1rem;
+}
+.logo span {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.site-nav {
+  display: flex;
+  gap: 18px;
+}
+
+.site-nav a {
+  text-decoration: none;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+.site-nav a:hover { color: var(--accent); }
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+  color: var(--text);
+}
+
+/* ===== Sections ===== */
+.section {
+  padding: 56px 0;
+  border-bottom: 1px solid var(--border);
+}
+.section.alt {
+  background: var(--bg-alt);
+}
+
+/* ===== Cards ===== */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin-bottom: 20px;
+}
+
+.status-card p { margin: 6px 0; }
+
+.placeholder, .placeholder-list li {
+  color: #9ca3af;
+  font-style: italic;
+}
+
+.edit-hint {
+  font-size: 0.85rem;
+  margin-top: -8px;
+}
+
+.editable {
+  outline: none;
+  border-radius: 6px;
+  padding: 4px 6px;
+  margin: -4px -6px;
+  transition: background 0.15s ease;
+}
+
+.editable:hover {
+  background: #f3f4f6;
+}
+
+.editable:focus {
+  background: #eff6ff;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.editable.is-empty::before {
+  content: attr(data-placeholder);
+  color: #9ca3af;
+  font-style: italic;
+}
+
+/* ===== Study plan / phase timeline ===== */
+.phase-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 24px 0;
+}
+
+.phase-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+}
+
+.phase-label {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+  background: #eff6ff;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.phase-intro { color: var(--muted); }
+
+.week-block {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin-top: 14px;
+}
+.week-block:first-of-type {
+  border-top: none;
+  margin-top: 12px;
+  padding-top: 0;
+}
+.week-block p { margin: 6px 0; }
+
+/* ===== Buttons / forms ===== */
+.btn {
+  background: var(--accent);
+  color: #ffffff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  cursor: pointer;
+  font-family: var(--font);
+}
+.btn:hover { background: var(--accent-dark); }
+
+form label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 12px;
+  margin-bottom: 4px;
+}
+
+input[type="text"], select, textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font);
+  font-size: 0.95rem;
+  background: #fff;
+  color: var(--text);
+}
+
+textarea { resize: vertical; }
+
+form .btn { margin-top: 16px; }
+
+.inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.inline-form input, .inline-form select {
+  width: auto;
+  flex: 1 1 160px;
+}
+
+/* ===== Task table ===== */
+.table-wrap {
+  overflow-x: auto;
+  margin-bottom: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+th, td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+
+th {
+  background: var(--bg-alt);
+  font-weight: 600;
+}
+
+tr:last-child td { border-bottom: none; }
+
+.status-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  color: #fff;
+}
+.status-not-started { background: #9ca3af; }
+.status-in-progress { background: #f59e0b; }
+.status-done { background: #16a34a; }
+
+.remove-btn {
+  background: none;
+  border: none;
+  color: #ef4444;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+/* ===== Entry lists (log + notes) ===== */
+.entry-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.entry-item {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+}
+
+.entry-meta {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.entry-tag {
+  display: inline-block;
+  background: #eff6ff;
+  color: var(--accent-dark);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.empty-state {
+  color: #9ca3af;
+  font-style: italic;
+}
+
+/* ===== Resources ===== */
+.resource-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.resource-item {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+}
+.resource-item h3 { margin-bottom: 6px; font-size: 1.05rem; }
+.resource-item p { margin: 0; color: var(--muted); }
+
+/* ===== Footer ===== */
+.site-footer {
+  padding: 30px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 720px) {
+  .nav-toggle { display: block; }
+
+  .site-nav {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px 16px;
   }
-  try {
-    return JSON.parse(stored);
-  } catch (e) {
-    return defaultTasks;
-  }
+  .site-nav.open { display: flex; }
+
+  h1 { font-size: 1.6rem; }
+  .section { padding: 40px 0; }
 }
-
-function saveTasks(tasks) {
-  localStorage.setItem(TASKS_KEY, JSON.stringify(tasks));
-}
-
-function statusClass(status) {
-  if (status === 'In progress') return 'status-in-progress';
-  if (status === 'Done') return 'status-done';
-  return 'status-not-started';
-}
-
-function renderTasks() {
-  const tasks = loadTasks();
-  const tbody = document.getElementById('taskTableBody');
-  tbody.innerHTML = '';
-
-  if (tasks.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="4" class="empty-state">No tasks yet. Add one below.</td></tr>';
-    return;
-  }
-
-  tasks.forEach(task => {
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td>${escapeHtml(task.name)}</td>
-      <td>${escapeHtml(task.owner)}</td>
-      <td>${escapeHtml(task.week)}</td>
-      <td>
-        <button class="status-pill ${statusClass(task.status)}" data-id="${task.id}">${task.status}</button>
-        <button class="remove-btn" data-remove="${task.id}" title="Remove task">✕</button>
-      </td>
-    `;
-    tbody.appendChild(tr);
-  });
-
-  // Cycle status on click
-  tbody.querySelectorAll('.status-pill').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const id = btn.getAttribute('data-id');
-      const allTasks = loadTasks();
-      const task = allTasks.find(t => t.id === id);
-      if (!task) return;
-      const currentIndex = STATUS_ORDER.indexOf(task.status);
-      task.status = STATUS_ORDER[(currentIndex + 1) % STATUS_ORDER.length];
-      saveTasks(allTasks);
-      renderTasks();
-    });
-  });
-
-  // Remove task
-  tbody.querySelectorAll('[data-remove]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const id = btn.getAttribute('data-remove');
-      const allTasks = loadTasks().filter(t => t.id !== id);
-      saveTasks(allTasks);
-      renderTasks();
-    });
-  });
-}
-
-document.getElementById('addTaskForm').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const name = document.getElementById('newTaskName').value.trim();
-  const owner = document.getElementById('newTaskOwner').value;
-  const week = document.getElementById('newTaskWeek').value.trim();
-  if (!name || !week) return;
-
-  const tasks = loadTasks();
-  tasks.push({
-    id: 't_' + Date.now(),
-    name,
-    owner,
-    week,
-    status: 'Not started'
-  });
-  saveTasks(tasks);
-  renderTasks();
-  e.target.reset();
-});
-
-/* ============================================================
-   2. UPDATES & LOG
-   ============================================================ */
-
-const LOG_KEY = 'powerTeam_logEntries';
-
-function loadLogEntries() {
-  const stored = localStorage.getItem(LOG_KEY);
-  try {
-    return stored ? JSON.parse(stored) : [];
-  } catch (e) {
-    return [];
-  }
-}
-
-function saveLogEntries(entries) {
-  localStorage.setItem(LOG_KEY, JSON.stringify(entries));
-}
-
-function renderLogEntries() {
-  const entries = loadLogEntries();
-  const list = document.getElementById('logList');
-  list.innerHTML = '';
-
-  if (entries.length === 0) {
-    list.innerHTML = '<p class="empty-state">No log entries yet. Add the first update above.</p>';
-    return;
-  }
-
-  // Newest first
-  entries.slice().reverse().forEach(entry => {
-    const div = document.createElement('div');
-    div.className = 'entry-item';
-    div.innerHTML = `
-      <div class="entry-meta">
-        <span><strong>${escapeHtml(entry.author)}</strong> · ${escapeHtml(entry.week)}</span>
-        <span>${new Date(entry.timestamp).toLocaleString()}</span>
-      </div>
-      <p>${escapeHtml(entry.text)}</p>
-    `;
-    list.appendChild(div);
-  });
-}
-
-document.getElementById('logForm').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const author = document.getElementById('logAuthor').value.trim();
-  const week = document.getElementById('logWeek').value.trim();
-  const text = document.getElementById('logText').value.trim();
-  if (!author || !week || !text) return;
-
-  const entries = loadLogEntries();
-  entries.push({
-    id: 'log_' + Date.now(),
-    author,
-    week,
-    text,
-    timestamp: Date.now()
-  });
-  saveLogEntries(entries);
-  renderLogEntries();
-  e.target.reset();
-});
-
-/* ============================================================
-   3. TEAM INPUT NOTES
-   ============================================================ */
-
-const NOTES_KEY = 'powerTeam_notes';
-
-function loadNotes() {
-  const stored = localStorage.getItem(NOTES_KEY);
-  try {
-    return stored ? JSON.parse(stored) : [];
-  } catch (e) {
-    return [];
-  }
-}
-
-function saveNotes(notes) {
-  localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
-}
-
-function renderNotes() {
-  const notes = loadNotes();
-  const list = document.getElementById('noteList');
-  list.innerHTML = '';
-
-  if (notes.length === 0) {
-    list.innerHTML = '<p class="empty-state">No notes yet. Be the first to add one above.</p>';
-    return;
-  }
-
-  notes.slice().reverse().forEach(note => {
-    const div = document.createElement('div');
-    div.className = 'entry-item';
-    div.innerHTML = `
-      <div class="entry-meta">
-        <span><strong>${escapeHtml(note.name)}</strong> <span class="entry-tag">${escapeHtml(note.type)}</span></span>
-        <span>${new Date(note.timestamp).toLocaleString()}</span>
-      </div>
-      <p>${escapeHtml(note.message)}</p>
-    `;
-    list.appendChild(div);
-  });
-}
-
-document.getElementById('noteForm').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const name = document.getElementById('noteName').value;
-  const type = document.getElementById('noteType').value;
-  const message = document.getElementById('noteMessage').value.trim();
-  if (!message) return;
-
-  const notes = loadNotes();
-  notes.push({
-    id: 'note_' + Date.now(),
-    name,
-    type,
-    message,
-    timestamp: Date.now()
-  });
-  saveNotes(notes);
-  renderNotes();
-  e.target.reset();
-});
-
-/* ============================================================
-   Utility
-   ============================================================ */
-
-function escapeHtml(str) {
-  const div = document.createElement('div');
-  div.textContent = str;
-  return div.innerHTML;
-}
-
-/* ============================================================
-   Init
-   ============================================================ */
-
-renderTasks();
-renderLogEntries();
-renderNotes();
